@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Canteen Management System</title>
 
-    <!-- CSS -->
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
@@ -14,7 +13,6 @@
 <header>
     <h1>Welcome to the Canteen Management System</h1>
 
-    <!-- Navigation -->
     <nav>
         <a href="{{ url_for('login') }}">Login</a>
         <a href="{{ url_for('signup') }}">Sign Up</a>
@@ -26,10 +24,7 @@
     <h2>Please select an option below:</h2>
 
     <ul>
-        <li><a href="{{ url_for('add_food') }}">Add Food Item</a></li>
-        <li><a href="{{ url_for('view_menu') }}">View Menu</a></li>
-        <li><a href="{{ url_for('place_order') }}">Place Order</a></li>
-        <li><a href="{{ url_for('view_orders') }}">View Orders</a></li>
+        <li><a href="{{ url_for('view_menu') }}">View Menu / Order Food</a></li>
     </ul>
 
 </main>

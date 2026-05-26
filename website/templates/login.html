@@ -4,30 +4,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
 
-<h1>Login</h1>
+<header>
+    <h1>Login</h1>
+</header>
 
-<form method="POST">
+<main class="container">
 
-    <label>Username:</label>
-    <input type="text" name="username" required>
+    <form method="POST">
 
-    <br><br>
+        <h2>Welcome Back</h2>
 
-    <label>Password:</label>
-    <input type="password" name="password" required>
+        <label>Username</label>
+        <input type="text" name="username" required>
 
-    <br><br>
+        <label>Password</label>
+        <input type="password" name="password" required>
 
-    <button type="submit">Login</button>
+        <button type="submit">Login</button>
 
-</form>
+        <p style="margin-top: 10px;">
+            Don't have an account?
+            <a href="{{ url_for('signup') }}">Sign up</a>
+        </p>
 
-<br>
+    </form>
 
-<a href="{{ url_for('signup') }}">Create Account</a>
+</main>
 
 </body>
 </html>

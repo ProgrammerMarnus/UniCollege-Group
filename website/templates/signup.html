@@ -3,31 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Signup</title>
+    <title>Sign Up</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
 
-<h1>Signup</h1>
+<header>
+    <h1>Create Account</h1>
+</header>
 
-<form>
+<main class="container">
 
-    <label>Username:</label>
-    <input type="text">
+    <form>
 
-    <br><br>
+        <h2>Join the Canteen System</h2>
 
-    <label>Password:</label>
-    <input type="password">
+        <label>Username</label>
+        <input type="text" required>
 
-    <br><br>
+        <label>Password</label>
+        <input type="password" required>
 
-    <button type="submit">Create Account</button>
+        <button type="submit">Create Account</button>
 
-</form>
+        <p style="margin-top: 10px;">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Login</a>
+        </p>
 
-<br>
+    </form>
 
-<a href="{{ url_for('login') }}">Back to Login</a>
+</main>
 
 </body>
 </html>

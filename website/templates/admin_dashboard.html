@@ -1,14 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Canteen Management System</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <title>Admin Dashboard</title>
 </head>
-<body>
-    <h1>Admin Dashboard</h1>
 
-    <p>Welcome Admin!</p>
+<body>
+
+<a href="{{ url_for('logout') }}">Logout</a>
+
+<h1>Admin Dashboard</h1>
+
+<a href="{{ url_for('add_food') }}">➕ Add Food</a>
+
+<hr>
+
+<h2>Food Menu</h2>
+
+<ul>
+    {% for food in foods %}
+        <li>
+            {{ food[1] }} - R{{ food[2] }}
+
+            <!-- DELETE BUTTON -->
+            <a href="{{ url_for('delete_food', food_id=food[0]) }}">
+                ❌ Delete
+            </a>
+        </li>
+    {% endfor %}
+</ul>
+
 </body>
 </html>

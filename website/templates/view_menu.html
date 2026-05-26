@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Menu</title>
+</head>
+<body>
+
+<h1>Food Menu</h1>
+
+<ul>
+    {% for food in foods %}
+        <li>
+            {{ food[1] }} - R{{ food[2] }}
+
+            <a href="{{ url_for('place_order', food_id=food[0]) }}">Order</a>
+            
+        </li>
+    {% endfor %}
+</ul>
+
+</body>
+</html>

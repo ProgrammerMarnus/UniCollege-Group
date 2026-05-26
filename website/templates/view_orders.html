@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Orders</title>
+</head>
+<body>
+
+<h1>All Orders</h1>
+
+<ul>
+    {% for order in orders %}
+        <li>
+            {{ order[3] }} ordered {{ order[1] }} - R{{ order[2] }}
+        </li>
+    {% endfor %}
+</ul>
+
+</body>
+</html>
