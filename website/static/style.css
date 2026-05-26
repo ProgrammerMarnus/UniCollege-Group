@@ -1,0 +1,125 @@
+/* ===== Base Theme ===== */
+:root {
+    --red: #e10600;
+    --dark: #111111;
+    --white: #ffffff;
+    --gray: #f4f4f4;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--gray);
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+/* ===== Header ===== */
+header {
+    background: var(--dark);
+    color: var(--white);
+    padding: 20px;
+    text-align: center;
+    border-bottom: 4px solid var(--red);
+}
+
+/* ===== Headings ===== */
+h1, h2, h3 {
+    color: var(--dark);
+    margin-bottom: 10px;
+}
+
+/* ===== Links ===== */
+a {
+    color: var(--red);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+a:focus {
+    outline: 3px solid var(--red);
+    outline-offset: 2px;
+}
+
+/* ===== Containers ===== */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    background: var(--white);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* ===== Buttons ===== */
+button {
+    background: var(--red);
+    color: var(--white);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #b80000;
+}
+
+button:focus {
+    outline: 3px solid var(--dark);
+    outline-offset: 2px;
+}
+
+/* ===== Inputs ===== */
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 2px solid #ccc;
+    border-radius: 6px;
+}
+
+input:focus {
+    border-color: var(--red);
+    outline: none;
+}
+
+/* ===== Lists (menus) ===== */
+ul {
+    list-style: none;
+}
+
+li {
+    padding: 10px;
+    margin: 5px 0;
+    background: var(--white);
+    border-left: 5px solid var(--red);
+}
+
+/* ===== Login / Forms ===== */
+form {
+    max-width: 400px;
+    margin: 0 auto;
+    background: var(--white);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+/* ===== Accessibility helper ===== */
+:focus-visible {
+    outline: 3px solid var(--red);
+    outline-offset: 2px;
+}
