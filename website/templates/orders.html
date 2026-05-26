@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Orders</title>
+</head>
+<body>
+
+<h1>All Orders</h1>
+
+<a href="{{ url_for('admin_dashboard') }}">⬅ Back to Admin</a>
+
+<hr>
+
+<ul>
+    {% for order in orders %}
+        <li>
+            🍔 {{ order[1] }} |
+            Qty: {{ order[2] }} |
+            Total: R{{ order[3] }}
+        </li>
+    {% endfor %}
+</ul>
+
+</body>
+</html>

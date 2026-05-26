@@ -2,32 +2,28 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Canteen Management System</title>
-
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Canteen System</title>
 </head>
 
 <body>
 
-<header>
-    <h1>Welcome to the Canteen Management System</h1>
+<h1>Welcome to the Canteen</h1>
 
-    <nav>
-        <a href="{{ url_for('login') }}">Login</a>
-        <a href="{{ url_for('signup') }}">Sign Up</a>
-    </nav>
-</header>
+<nav>
+    <a href="{{ url_for('login') }}">Login</a> |
+    <a href="{{ url_for('signup') }}">Sign Up</a> |
+    <a href="{{ url_for('logout') }}">Logout</a>
+</nav>
 
-<main class="container">
+<hr>
 
-    <h2>Please select an option below:</h2>
+<h2>Navigation</h2>
 
-    <ul>
-        <li><a href="{{ url_for('view_menu') }}">View Menu / Order Food</a></li>
-    </ul>
-
-</main>
+<ul>
+    <li><a href="{{ url_for('admin_dashboard') }}">Admin Dashboard</a></li>
+    <li><a href="{{ url_for('view_menu') }}">View Menu</a></li>
+    <li><a href="{{ url_for('view_orders') }}">View Orders</a></li>
+</ul>
 
 </body>
 </html>

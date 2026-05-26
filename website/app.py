@@ -2,8 +2,6 @@ from flask import Flask, render_template, request, redirect, url_for, session
 import sqlite3
 
 app = Flask(__name__)
-
-# SECRET KEY (must be before session)
 app.secret_key = "secret123"
 
 
@@ -14,7 +12,7 @@ def init_db():
     conn = sqlite3.connect("users.db")
     c = conn.cursor()
 
-    # USERS TABLE
+    # USERS
     c.execute("""
         CREATE TABLE IF NOT EXISTS users (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -24,45 +22,39 @@ def init_db():
         )
     """)
 
-    # FOOD TABLE
+    # FOOD MENU
     c.execute("""
         CREATE TABLE IF NOT EXISTS food (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             name TEXT NOT NULL,
-            price REAL NOT NULL
+            price REAL NOT NULL,
+            stock INTEGER DEFAULT 10
         )
     """)
-    # ORDERS TABLE
+
+    # ORDERS
     c.execute("""
-    CREATE TABLE IF NOT EXISTS orders (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        food_name TEXT NOT NULL,
-        price REAL NOT NULL,
-        customer TEXT NOT NULL
-    )
+        CREATE TABLE IF NOT EXISTS orders (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            food_name TEXT NOT NULL,
+            quantity INTEGER NOT NULL,
+            total REAL NOT NULL
+        )
     """)
-    
 
     conn.commit()
     conn.close()
 
 
+init_db()
+
+
 # =========================
-# CREATE DEFAULT ADMIN
+# CREATE ADMIN
 # =========================
 def create_admin():
     conn = sqlite3.connect("users.db")
     c = conn.cursor()
-
-    # safety: ensure users table exists first
-    c.execute("""
-        CREATE TABLE IF NOT EXISTS users (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            username TEXT UNIQUE NOT NULL,
-            password TEXT NOT NULL,
-            role TEXT NOT NULL
-        )
-    """)
 
     c.execute("SELECT * FROM users WHERE username=?", ("admin",))
     if not c.fetchone():
@@ -75,15 +67,11 @@ def create_admin():
     conn.close()
 
 
-# =========================
-# INIT (IMPORTANT ORDER FIX)
-# =========================
-init_db()
 create_admin()
 
 
 # =========================
-# HOME PAGE
+# HOME
 # =========================
 @app.route("/")
 def home():
@@ -95,9 +83,7 @@ def home():
 # =========================
 @app.route("/login", methods=["GET", "POST"])
 def login():
-
     if request.method == "POST":
-
         username = request.form["username"]
         password = request.form["password"]
 
@@ -112,12 +98,10 @@ def login():
         conn.close()
 
         if user:
-            role = user[0]
-
             session["user"] = username
-            session["role"] = role
+            session["role"] = user[0]
 
-            if role == "admin":
+            if user[0] == "admin":
                 return redirect(url_for("admin_dashboard"))
             else:
                 return redirect(url_for("customer_dashboard"))
@@ -132,9 +116,7 @@ def login():
 # =========================
 @app.route("/signup", methods=["GET", "POST"])
 def signup():
-
     if request.method == "POST":
-
         username = request.form["username"]
         password = request.form["password"]
 
@@ -151,10 +133,18 @@ def signup():
             return "User already exists"
 
         conn.close()
-
         return redirect(url_for("login"))
 
     return render_template("signup.html")
+
+
+# =========================
+# LOGOUT
+# =========================
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect(url_for("home"))
 
 
 # =========================
@@ -174,10 +164,11 @@ def admin_dashboard():
 
     conn = sqlite3.connect("users.db")
     c = conn.cursor()
+
     c.execute("SELECT * FROM food")
     foods = c.fetchall()
-    conn.close()
 
+    conn.close()
     return render_template("admin_dashboard.html", foods=foods)
 
 
@@ -186,12 +177,10 @@ def admin_dashboard():
 # =========================
 @app.route("/add-food", methods=["GET", "POST"])
 def add_food():
-
     if session.get("role") != "admin":
         return "Access denied"
 
     if request.method == "POST":
-
         name = request.form["name"]
         price = request.form["price"]
 
@@ -199,8 +188,8 @@ def add_food():
         c = conn.cursor()
 
         c.execute(
-            "INSERT INTO food (name, price) VALUES (?, ?)",
-            (name, price)
+            "INSERT INTO food (name, price, stock) VALUES (?, ?, ?)",
+            (name, price, 10)
         )
 
         conn.commit()
@@ -212,67 +201,10 @@ def add_food():
 
 
 # =========================
-# PLACEHOLDERS
+# DELETE FOOD
 # =========================
-@app.route("/view-menu")
-def view_menu():
-
-    conn = sqlite3.connect("users.db")
-    c = conn.cursor()
-
-    c.execute("SELECT * FROM food")
-    foods = c.fetchall()
-
-    conn.close()
-
-    return render_template("view_menu.html", foods=foods)
-
-
-@app.route("/place-order/<int:food_id>")
-def place_order(food_id):
-
-    if "user" not in session:
-        return redirect(url_for("login"))
-
-    conn = sqlite3.connect("users.db")
-    c = conn.cursor()
-
-    # get food item
-    c.execute("SELECT name, price FROM food WHERE id=?", (food_id,))
-    food = c.fetchone()
-
-    if food:
-        c.execute(
-            "INSERT INTO orders (food_name, price, customer) VALUES (?, ?, ?)",
-            (food[0], food[1], session["user"])
-        )
-
-        conn.commit()
-
-    conn.close()
-
-    return redirect(url_for("view_menu"))
-
-
-@app.route("/view-orders")
-def view_orders():
-
-    if session.get("role") != "admin":
-        return "Access denied"
-
-    conn = sqlite3.connect("users.db")
-    c = conn.cursor()
-
-    c.execute("SELECT * FROM orders")
-    orders = c.fetchall()
-
-    conn.close()
-
-    return render_template("view_orders.html", orders=orders)
-
 @app.route("/delete-food/<int:food_id>")
 def delete_food(food_id):
-
     if session.get("role") != "admin":
         return "Access denied"
 
@@ -286,14 +218,102 @@ def delete_food(food_id):
 
     return redirect(url_for("admin_dashboard"))
 
-@app.route("/logout")
-def logout():
-    session.clear()
-    return redirect(url_for("login"))
 
-@app.route("/place-order")
-def place_order_page():
-    return redirect(url_for("view_menu"))
+# =========================
+# EDIT FOOD (FIXED)
+# =========================
+@app.route("/edit-food/<int:food_id>", methods=["GET", "POST"])
+def edit_food(food_id):
+    if session.get("role") != "admin":
+        return "Access denied"
+
+    conn = sqlite3.connect("users.db")
+    c = conn.cursor()
+
+    if request.method == "POST":
+        name = request.form["name"]
+        price = request.form["price"]
+        stock = request.form.get("stock", 10)
+
+        c.execute(
+            "UPDATE food SET name=?, price=?, stock=? WHERE id=?",
+            (name, price, stock, food_id)
+        )
+
+        conn.commit()
+        conn.close()
+        return redirect(url_for("admin_dashboard"))
+
+    c.execute("SELECT * FROM food WHERE id=?", (food_id,))
+    food = c.fetchone()
+
+    conn.close()
+    return render_template("edit_food.html", food=food)
+
+
+# =========================
+# PLACE ORDER (FIXED)
+# =========================
+@app.route("/place-order/<int:food_id>")
+def place_order(food_id):
+    if "user" not in session:
+        return redirect(url_for("login"))
+
+    conn = sqlite3.connect("users.db")
+    c = conn.cursor()
+
+    c.execute("SELECT name, price, stock FROM food WHERE id=?", (food_id,))
+    food = c.fetchone()
+
+    if not food:
+        return "Food not found"
+
+    name, price, stock = food
+
+    if stock <= 0:
+        return "Out of stock"
+
+    quantity = 1
+    total = price * quantity
+
+    c.execute(
+        "INSERT INTO orders (food_name, quantity, total) VALUES (?, ?, ?)",
+        (name, quantity, total)
+    )
+
+    c.execute(
+        "UPDATE food SET stock = stock - 1 WHERE id=?",
+        (food_id,)
+    )
+
+    conn.commit()
+    conn.close()
+
+    return redirect(url_for("view_orders"))
+
+
+# =========================
+# VIEW ORDERS
+# =========================
+@app.route("/view-orders")
+def view_orders():
+    conn = sqlite3.connect("users.db")
+    c = conn.cursor()
+
+    c.execute("SELECT * FROM orders")
+    orders = c.fetchall()
+
+    conn.close()
+
+    return render_template("orders.html", orders=orders)
+
+
+# =========================
+# MENU
+# =========================
+@app.route("/view-menu")
+def view_menu():
+    return "<h1>Menu Page Working</h1>"
 
 
 # =========================
