@@ -5,29 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard | College Canteen</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
 </head>
-<body>
+<body class="customer-dashboard-check">
 
 <header>
     <div class="nav-container">
-        <h1>Welcome, {{ session['user'] }}!</h1>
+        <h1>Welcome, {{ session.get('user', 'Student') }}!</h1>
         <nav>
             <a href="{{ url_for('home') }}">Home</a>
             <a href="{{ url_for('view_menu') }}">Menu</a>
             <a href="{{ url_for('view_orders') }}">Orders</a>
             <a href="{{ url_for('logout') }}">Logout</a>
+            <button id="dark-mode-toggle" style="background:none; border:none; cursor:pointer; font-size:1.2rem; margin-left:10px;">🌓</button>
         </nav>
     </div>
 </header>
 
 <main class="container">
-    {% if ready_orders > 0 %}
-        <div class="ready-alert">
-            <h3 style="margin: 0;">🎉 Good News!</h3>
-            <p style="margin: 5px 0 0 0;">You have <strong>{{ ready_orders }}</strong> order(s) ready for collection at the counter!</p>
-            <a href="{{ url_for('view_orders') }}" class="btn" style="margin-top: 15px; background: #28a745;">View My Orders</a>
-        </div>
-    {% endif %}
+    <!-- Ready Alert Box -->
+    <div id="ready-alert-box" class="ready-alert" {% if not ready_orders or ready_orders == 0 %}style="display: none;"{% endif %}>
+        <h3 style="margin: 0;">🎉 Good News!</h3>
+        <p style="margin: 5px 0 0 0;">You have <strong class="ready-count">{{ ready_orders if ready_orders else 0 }}</strong> order(s) ready for collection at the counter!</p>
+        <a href="{{ url_for('view_orders') }}" class="btn" style="margin-top: 15px; background: #28a745;">View My Orders</a>
+    </div>
 
     <div style="text-align: center; padding: 40px 0;">
         <h2 style="font-size: 2.5rem; color: var(--primary-red);">What's for lunch?</h2>
@@ -35,7 +36,7 @@
         <a href="{{ url_for('view_menu') }}" class="btn" style="padding: 15px 50px; font-size: 1.2rem;">Open Menu</a>
     </div>
 
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 40px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px;">
         <div style="padding: 20px; border: 1px solid var(--border-light); border-radius: 10px;">
             <h4>Recent Activity</h4>
             <p style="font-size: 0.9rem; color: var(--text-gray);">Check your order history to see what you've enjoyed before.</p>

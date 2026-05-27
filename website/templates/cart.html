@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Checkout | College Canteen</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
 </head>
 <body>
 
@@ -41,7 +42,7 @@
         </table>
 
         <div style="margin-top: 30px;">
-            <form action="{{ url_for('checkout') }}" method="POST">
+            <form action="{{ url_for('checkout') }}" id="checkout-form" method="POST">
                 <div class="form-group">
                     <label>Any special notes for the canteen?</label>
                     <textarea name="notes" rows="3" placeholder="e.g. No onions, Extra hot, etc."></textarea>

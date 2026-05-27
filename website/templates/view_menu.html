@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Menu | College Canteen</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
 </head>
 <body>
 
@@ -16,24 +17,53 @@
             <a href="{{ url_for('view_menu') }}" style="color: var(--primary-red);">Menu</a>
             {% if 'user' in session %}
                 <a href="{{ url_for('view_orders') }}">My Orders</a>
+                <a href="#" id="open-cart">Cart (<span class="cart-count">{{ session.get('cart', {})|length }}</span>)</a>
                 <a href="{{ url_for('logout') }}">Logout</a>
             {% else %}
                 <a href="{{ url_for('login') }}">Login</a>
             {% endif %}
+            <button id="dark-mode-toggle" style="background:none; border:none; cursor:pointer; font-size:1.2rem; margin-left:10px;">🌓</button>
         </nav>
     </div>
 </header>
+
+<!-- Slide-out Cart Sidebar -->
+<div id="cart-sidebar">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h3>Your Cart</h3>
+        <button id="close-cart" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
+    </div>
+    <div id="sidebar-cart-items">
+        {% if session.get('cart') %}
+            {% for fid, item in session['cart'].items() %}
+                <div style="padding: 10px 0; border-bottom: 1px solid var(--border-light);">
+                    <strong>{{ item.name }}</strong> (x{{ item.quantity }})<br>
+                    <span style="color: var(--primary-red);">R{{ item.price * item.quantity }}</span>
+                </div>
+            {% endfor %}
+            <a href="{{ url_for('view_cart') }}" class="btn" style="width: 100%; margin-top: 20px;">Go to Checkout</a>
+        {% else %}
+            <p>Your cart is empty.</p>
+        {% endif %}
+    </div>
+</div>
 
 <main class="container">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
         <h2>Available Food</h2>
         
-        <div style="display: flex; gap: 10px;">
-            <a href="{{ url_for('view_menu', category='All') }}" class="btn btn-secondary">All</a>
-            {% for cat in categories %}
-                <a href="{{ url_for('view_menu', category=cat[0]) }}" class="btn btn-secondary">{{ cat[0] }}</a>
-            {% endfor %}
+        <!-- Live Search -->
+        <div style="display: flex; gap: 10px; max-width: 400px; margin: 0;">
+            <input type="text" id="live-search" placeholder="Type to search food..." style="padding: 10px; border-radius: 8px; border: 1px solid var(--border-light); width: 100%;">
         </div>
+    </div>
+
+    <!-- Category Filter -->
+    <div style="margin-bottom: 30px; display: flex; gap: 10px;">
+        <a href="{{ url_for('view_menu', category='All') }}" class="btn btn-secondary">All</a>
+        {% for cat in categories %}
+            <a href="{{ url_for('view_menu', category=cat[0]) }}" class="btn btn-secondary">{{ cat[0] }}</a>
+        {% endfor %}
     </div>
 
     <div class="food-grid">
@@ -46,7 +76,7 @@
                 <p class="price">R{{ food[2] }}</p>
                 
                 {% if food[3] > 0 %}
-                    <a href="{{ url_for('add_to_cart', food_id=food[0]) }}" class="btn" style="width: 100%; margin-top: 10px;">Add to Cart</a>
+                    <button class="btn add-to-cart-api" data-id="{{ food[0] }}" data-name="{{ food[1] }}" style="width: 100%; margin-top: 10px;">Add to Cart</button>
                 {% else %}
                     <p style="color: var(--primary-red); font-weight: bold; text-align: center;">OUT OF STOCK</p>
                 {% endif %}
@@ -58,7 +88,7 @@
 
 {% if 'user' in session %}
 <a href="{{ url_for('view_cart') }}" class="cart-btn">
-    🛒 {% if session.get('cart') %}<span style="background: #333; color: white; border-radius: 50%; padding: 2px 6px; font-size: 0.7rem; position: absolute; top: 0; right: 0;">{{ session['cart']|length }}</span>{% endif %}
+    🛒 <span class="cart-count" style="background: #333; color: white; border-radius: 50%; padding: 2px 6px; font-size: 0.7rem; position: absolute; top: 0; right: 0;">{{ session.get('cart', {})|length }}</span>
 </a>
 {% endif %}
 

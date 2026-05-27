@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>College Canteen | Home</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
 </head>
 <body>
 
@@ -26,6 +27,7 @@
                 <a href="{{ url_for('login') }}">Login</a>
                 <a href="{{ url_for('signup') }}" class="btn btn-sm">Sign Up</a>
             {% endif %}
+            <button id="dark-mode-toggle" style="background:none; border:none; cursor:pointer; font-size:1.2rem; margin-left:10px;">🌓</button>
         </nav>
     </div>
 </header>
@@ -43,16 +45,16 @@
 
     <div style="margin-top: 80px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;">
         <div>
-            <h3 style="color: var(--primary-red);">Fast Pickup</h3>
-            <p>Order online and skip the long canteen queues.</p>
+            <h3 style="color: var(--primary-red);">1. Browse & Order</h3>
+            <p>Pick your favorite food and add any special notes for the staff.</p>
         </div>
         <div>
-            <h3 style="color: var(--primary-red);">Fresh Daily</h3>
-            <p>Meals prepared fresh every morning for students.</p>
+            <h3 style="color: var(--primary-red);">2. Wait for Alert</h3>
+            <p>Relax while we prepare your order. You'll see an alert when it's done.</p>
         </div>
         <div>
-            <h3 style="color: var(--primary-red);">Easy Pay</h3>
-            <p>Track your orders and pay easily at the counter.</p>
+            <h3 style="color: var(--primary-red);">3. Collect & Enjoy</h3>
+            <p>Come to the counter to grab your food once you see the "Ready" status!</p>
         </div>
     </div>
 </main>
