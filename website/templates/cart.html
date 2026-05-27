@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | College Canteen</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <h1>College Canteen</h1>
+        <nav><a href="{{ url_for('view_menu') }}">Back to Menu</a></nav>
+    </div>
+</header>
+
+<main class="container" style="max-width: 800px;">
+    <h2>Your Order Summary</h2>
+    
+    {% if cart %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Qty</th>
+                    <th>Total</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for fid, item in cart.items() %}
+                <tr>
+                    <td>{{ item.name }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>R{{ item.price * item.quantity }}</td>
+                    <td><a href="{{ url_for('remove_from_cart', food_id=fid) }}" style="color: var(--primary-red);">Remove</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div style="margin-top: 30px;">
+            <form action="{{ url_for('checkout') }}" method="POST">
+                <div class="form-group">
+                    <label>Any special notes for the canteen?</label>
+                    <textarea name="notes" rows="3" placeholder="e.g. No onions, Extra hot, etc."></textarea>
+                </div>
+                
+                <div style="text-align: right; border-top: 2px solid var(--border-light); padding-top: 20px;">
+                    <h3 style="font-size: 1.8rem;">Total: <span style="color: var(--primary-red);">R{{ total }}</span></h3>
+                    <p style="color: var(--text-gray); margin-bottom: 20px;">Pay at the counter when you collect.</p>
+                    <button type="submit" class="btn" style="padding: 15px 60px; font-size: 1.2rem;">Confirm & Order</button>
+                </div>
+            </form>
+        </div>
+    {% else %}
+        <p>Your cart is empty. <a href="{{ url_for('view_menu') }}">Go back to menu</a></p>
+    {% endif %}
+</main>
+
+</body>
+</html>

@@ -1,19 +1,75 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Orders</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders | College Canteen</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 
-<h1>All Orders</h1>
+<header>
+    <div class="nav-container">
+        <h1>College Canteen</h1>
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('view_menu') }}">Menu</a>
+            {% if session['role'] == 'admin' %}
+                <a href="{{ url_for('admin_dashboard') }}">Admin</a>
+            {% else %}
+                <a href="{{ url_for('customer_dashboard') }}">Dashboard</a>
+            {% endif %}
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+    </div>
+</header>
 
-<ul>
-    {% for order in orders %}
-        <li>
-            {{ order[3] }} ordered {{ order[1] }} - R{{ order[2] }}
-        </li>
-    {% endfor %}
-</ul>
+<main class="container">
+    <h2>{% if session['role'] == 'admin' %}Manage All Orders{% else %}My Orders{% endif %}</h2>
+
+    {% if orders %}
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    {% if session['role'] == 'admin' %}<th>User</th>{% endif %}
+                    <th>Items</th>
+                    <th>Notes</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    {% if session['role'] == 'admin' %}<th>Action</th>{% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr {% if order[5] == 'Ready' %}style="background: #f0fff4;"{% endif %}>
+                    <td>{{ order[0] }}</td>
+                    {% if session['role'] == 'admin' %}<td>{{ order[1] }}</td>{% endif %}
+                    <td>{{ order[2] }}</td>
+                    <td style="font-style: italic; color: var(--primary-red);">{{ order[4] }}</td>
+                    <td><strong>R{{ order[3] }}</strong></td>
+                    <td>
+                        <span class="badge status-{{ order[5]|lower }}">
+                            {{ order[5] }}
+                        </span>
+                    </td>
+                    {% if session['role'] == 'admin' %}
+                    <td>
+                        {% if order[5] == 'Pending' %}
+                            <a href="{{ url_for('update_status', order_id=order[0], status='Ready') }}" class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; background: #28a745; color: white;">Mark Ready</a>
+                        {% elif order[5] == 'Ready' %}
+                            <a href="{{ url_for('update_status', order_id=order[0], status='Completed') }}" class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">Complete</a>
+                        {% endif %}
+                    </td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No orders found.</p>
+    {% endif %}
+</main>
 
 </body>
 </html>

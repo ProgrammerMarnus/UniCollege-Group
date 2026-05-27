@@ -1,22 +1,66 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Menu</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | College Canteen</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 
-<h1>Food Menu</h1>
+<header>
+    <div class="nav-container">
+        <h1>College Canteen</h1>
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('view_menu') }}" style="color: var(--primary-red);">Menu</a>
+            {% if 'user' in session %}
+                <a href="{{ url_for('view_orders') }}">My Orders</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
 
-<ul>
-    {% for food in foods %}
-        <li>
-            {{ food[1] }} - R{{ food[2] }}
+<main class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <h2>Available Food</h2>
+        
+        <div style="display: flex; gap: 10px;">
+            <a href="{{ url_for('view_menu', category='All') }}" class="btn btn-secondary">All</a>
+            {% for cat in categories %}
+                <a href="{{ url_for('view_menu', category=cat[0]) }}" class="btn btn-secondary">{{ cat[0] }}</a>
+            {% endfor %}
+        </div>
+    </div>
 
-            <a href="{{ url_for('place_order', food_id=food[0]) }}">Order</a>
-            
-        </li>
-    {% endfor %}
-</ul>
+    <div class="food-grid">
+        {% for food in foods %}
+        <div class="food-card">
+            <img src="{{ food[5] if food[5] else 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500' }}" class="food-img" alt="{{ food[1] }}">
+            <div class="food-info">
+                <span style="font-size: 0.7rem; text-transform: uppercase; color: var(--text-gray);">{{ food[4] }}</span>
+                <h3 style="margin: 5px 0;">{{ food[1] }}</h3>
+                <p class="price">R{{ food[2] }}</p>
+                
+                {% if food[3] > 0 %}
+                    <a href="{{ url_for('add_to_cart', food_id=food[0]) }}" class="btn" style="width: 100%; margin-top: 10px;">Add to Cart</a>
+                {% else %}
+                    <p style="color: var(--primary-red); font-weight: bold; text-align: center;">OUT OF STOCK</p>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</main>
+
+{% if 'user' in session %}
+<a href="{{ url_for('view_cart') }}" class="cart-btn">
+    🛒 {% if session.get('cart') %}<span style="background: #333; color: white; border-radius: 50%; padding: 2px 6px; font-size: 0.7rem; position: absolute; top: 0; right: 0;">{{ session['cart']|length }}</span>{% endif %}
+</a>
+{% endif %}
 
 </body>
 </html>

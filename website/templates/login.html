@@ -3,38 +3,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
-
+    <title>Login | College Canteen</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
 
 <header>
-    <h1>Login</h1>
+    <div class="nav-container">
+        <h1>College Canteen</h1>
+        <nav><a href="{{ url_for('home') }}">Home</a></nav>
+    </div>
 </header>
 
-<main class="container">
+<main class="container" style="max-width: 450px; margin-top: 100px;">
+    <h2 style="text-align: center; color: var(--primary-red);">Login</h2>
+    
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <p style="color: var(--primary-red); text-align: center; font-size: 0.9rem;">{{ message }}</p>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
 
-    <form method="POST">
-
-        <h2>Welcome Back</h2>
-
-        <label>Username</label>
-        <input type="text" name="username" required>
-
-        <label>Password</label>
-        <input type="password" name="password" required>
-
-        <button type="submit">Login</button>
-
-        <p style="margin-top: 10px;">
-            Don't have an account?
-            <a href="{{ url_for('signup') }}">Sign up</a>
-        </p>
-
+    <form action="{{ url_for('login') }}" method="POST">
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" name="username" required placeholder="Enter username">
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" required placeholder="Enter password">
+        </div>
+        <button type="submit" class="btn" style="width: 100%;">Login</button>
     </form>
-
+    
+    <p style="text-align: center; margin-top: 20px; font-size: 0.9rem;">
+        New student? <a href="{{ url_for('signup') }}" style="color: var(--primary-red); font-weight: bold; text-decoration: none;">Create Account</a>
+    </p>
 </main>
 
 </body>

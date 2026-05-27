@@ -1,231 +1,188 @@
 /* =========================
-   GLOBAL
+   MASTER THEME (RED & WHITE)
 ========================= */
+
+:root {
+    --primary-red: #c40000;
+    --hover-red: #e60000;
+    --bg-soft: #f8f9fa;
+    --white: #ffffff;
+    --text-dark: #333333;
+    --text-gray: #666666;
+    --border-light: #e0e0e0;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
 body {
     margin: 0;
     padding: 0;
-    font-family: Arial, sans-serif;
-    background: #1a1a1a;
-    color: #f1f1f1;
-    line-height: 1.6;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-soft);
+    color: var(--text-dark);
 }
 
 /* =========================
    HEADER
 ========================= */
 header {
-    background: #2b2b2b;
-    padding: 25px;
-    text-align: center;
-    border-bottom: 4px solid #c40000;
+    background-color: var(--white);
+    padding: 1rem 0;
+    border-bottom: 3px solid var(--primary-red);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 header h1 {
     margin: 0;
-    color: #f5f5f5;
-    font-size: 34px;
-}
-
-/* =========================
-   NAVIGATION
-========================= */
-nav {
-    margin-top: 18px;
+    font-size: 1.5rem;
+    color: var(--primary-red);
+    text-transform: uppercase;
 }
 
 nav a {
-    display: inline-block;
     text-decoration: none;
-    color: #f5f5f5;
-    background: #c40000;
-    padding: 12px 18px;
-    margin: 5px;
-    border-radius: 8px;
-    font-weight: bold;
+    color: var(--text-dark);
+    font-weight: 600;
+    margin-left: 15px;
+    padding: 8px 12px;
+    border-radius: 5px;
     transition: 0.3s;
 }
 
-/* HOVER */
-nav a:hover,
-nav a:focus {
-    background: #ff1a1a;
-    transform: translateY(-2px);
-}
+nav a:hover { color: var(--primary-red); background: rgba(196, 0, 0, 0.05); }
 
 /* =========================
-   MAIN CONTAINER
+   CONTAINERS & CARDS
 ========================= */
 .container {
-    width: 85%;
+    width: 90%;
     max-width: 1100px;
-    margin: 30px auto;
-    background: #262626;
-    padding: 30px;
-    border-radius: 14px;
-    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    margin: 2rem auto;
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
 }
 
-/* =========================
-   HEADINGS
-========================= */
-h1,
-h2,
-h3 {
-    color: #ffffff;
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
 }
 
-/* =========================
-   LISTS
-========================= */
-ul {
-    list-style: none;
-    padding: 0;
-}
-
-li {
-    background: #333333;
-    margin: 12px 0;
-    padding: 18px;
-    border-radius: 10px;
-    border-left: 5px solid #c40000;
-    transition: 0.3s;
-}
-
-li:hover {
-    background: #3d3d3d;
-}
-
-/* =========================
-   LINKS
-========================= */
-a {
-    color: #ffffff;
-}
-
-/* =========================
-   BUTTON LINKS
-========================= */
-li a,
-.button {
-    display: inline-block;
-    text-decoration: none;
-    padding: 9px 14px;
-    border-radius: 6px;
-    font-weight: bold;
-    margin-left: 8px;
-    transition: 0.3s;
-}
-
-/* ADD */
-a[href*="add"] {
-    background: #009933;
-}
-
-/* EDIT */
-a[href*="edit"] {
-    background: #666666;
-}
-
-/* DELETE */
-a[href*="delete"] {
-    background: #c40000;
-}
-
-/* LOGOUT */
-a[href*="logout"] {
-    background: #444444;
-}
-
-/* HOVERS */
-a[href*="add"]:hover,
-a[href*="edit"]:hover,
-a[href*="delete"]:hover,
-a[href*="logout"]:hover {
-    opacity: 0.9;
-    transform: scale(1.03);
-}
-
-/* =========================
-   FORMS
-========================= */
-form {
-    max-width: 400px;
-    margin: auto;
-    background: #303030;
-    padding: 25px;
+.food-card {
+    background: var(--white);
+    border: 1px solid var(--border-light);
     border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
 }
 
-label {
-    display: block;
-    margin-bottom: 6px;
-    font-weight: bold;
-}
+.food-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
 
-/* INPUTS */
-input {
+.food-img {
     width: 100%;
-    padding: 12px;
-    margin-bottom: 18px;
-    border: 1px solid #666666;
-    border-radius: 6px;
-    background: #f2f2f2;
-    color: #111111;
-    font-size: 15px;
-    box-sizing: border-box;
+    height: 180px;
+    object-fit: cover;
+    background: #eee;
 }
 
-/* INPUT FOCUS */
-input:focus {
-    outline: 2px solid #ff1a1a;
+.food-info { padding: 1.5rem; flex-grow: 1; }
+
+.price { font-size: 1.4rem; color: var(--primary-red); font-weight: 800; }
+
+/* =========================
+   ALERTS & BADGES
+========================= */
+.ready-alert {
+    background: #d4edda;
+    color: #155724;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    border-left: 5px solid #28a745;
+    animation: pulse 2s infinite;
 }
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+.badge { padding: 5px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: bold; }
+.status-pending { background: #fff3cd; color: #856404; }
+.status-ready { background: #28a745; color: white; }
+.status-completed { background: #e2e3e5; color: #383d41; }
 
 /* =========================
    BUTTONS
 ========================= */
-button {
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: var(--primary-red);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn:hover { background-color: var(--hover-red); }
+
+.btn-secondary { background: var(--bg-soft); color: var(--text-dark); border: 1px solid var(--border-light); }
+
+/* =========================
+   TABLES
+========================= */
+table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+th { text-align: left; padding: 15px; background: var(--bg-soft); }
+td { padding: 15px; border-bottom: 1px solid var(--border-light); }
+
+/* =========================
+   FORMS
+========================= */
+.form-group { margin-bottom: 1.5rem; }
+label { display: block; margin-bottom: 8px; font-weight: 600; }
+input, select, textarea {
     width: 100%;
     padding: 12px;
-    background: #c40000;
-    color: #ffffff;
-    border: none;
-    border-radius: 6px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-button:hover,
-button:focus {
-    background: #ff1a1a;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    box-sizing: border-box;
 }
 
 /* =========================
-   HR
+   CART BUTTON
 ========================= */
-hr {
-    border: none;
-    border-top: 1px solid #555555;
-    margin: 25px 0;
-}
-
-/* =========================
-   MOBILE
-========================= */
-@media (max-width: 768px) {
-
-    .container {
-        width: 95%;
-        padding: 20px;
-    }
-
-    nav a {
-        display: block;
-        margin: 10px auto;
-    }
-
-    form {
-        width: 90%;
-    }
+.cart-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--primary-red);
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 15px rgba(196, 0, 0, 0.4);
+    text-decoration: none;
 }

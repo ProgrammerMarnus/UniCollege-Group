@@ -1,31 +1,61 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-   
     <meta charset="UTF-8">
-    <title>Canteen System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Canteen | Home</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
 
-<h1>Welcome to the Canteen</h1>
+<header>
+    <div class="nav-container">
+        <h1>College Canteen</h1>
+        <nav>
+            <a href="{{ url_for('home') }}" class="active">Home</a>
+            {% if 'user' in session %}
+                {% if session['role'] == 'admin' %}
+                    <a href="{{ url_for('admin_dashboard') }}">Admin</a>
+                {% else %}
+                    <a href="{{ url_for('customer_dashboard') }}">Dashboard</a>
+                {% endif %}
+                <a href="{{ url_for('view_menu') }}">Menu</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('view_menu') }}">Menu</a>
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('signup') }}" class="btn btn-sm">Sign Up</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
 
-<nav>
-    <a href="{{ url_for('login') }}">Login</a> |
-    <a href="{{ url_for('signup') }}">Sign Up</a> |
-    <a href="{{ url_for('logout') }}">Logout</a>
-</nav>
+<main class="container" style="text-align: center; padding: 100px 20px;">
+    <h2 style="font-size: 3.5rem; color: var(--primary-red); margin-bottom: 10px;">Fuel Your Day.</h2>
+    <p style="font-size: 1.2rem; color: var(--text-gray); margin-bottom: 40px;">Order fresh meals from your college canteen with our new easy-to-use system.</p>
+    
+    <div style="display: flex; justify-content: center; gap: 20px;">
+        <a href="{{ url_for('view_menu') }}" class="btn" style="padding: 15px 40px; font-size: 1.1rem;">Order Now</a>
+        {% if 'user' not in session %}
+            <a href="{{ url_for('signup') }}" class="btn btn-secondary" style="padding: 15px 40px; font-size: 1.1rem;">Create Account</a>
+        {% endif %}
+    </div>
 
-<hr>
-
-<h2>Navigation</h2>
-
-<ul>
-    <li><a href="{{ url_for('admin_dashboard') }}">Admin Dashboard</a></li>
-    <li><a href="{{ url_for('view_menu') }}">View Menu</a></li>
-    <li><a href="{{ url_for('view_orders') }}">View Orders</a></li>
-</ul>
+    <div style="margin-top: 80px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;">
+        <div>
+            <h3 style="color: var(--primary-red);">Fast Pickup</h3>
+            <p>Order online and skip the long canteen queues.</p>
+        </div>
+        <div>
+            <h3 style="color: var(--primary-red);">Fresh Daily</h3>
+            <p>Meals prepared fresh every morning for students.</p>
+        </div>
+        <div>
+            <h3 style="color: var(--primary-red);">Easy Pay</h3>
+            <p>Track your orders and pay easily at the counter.</p>
+        </div>
+    </div>
+</main>
 
 </body>
 </html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Place Order - College Canteen</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+
+<header>
+    <h1>Confirm Order</h1>
+    <nav>
+        <a href="{{ url_for('view_menu') }}">Back to Menu</a>
+    </nav>
+</header>
+
+<main class="container">
+    <form action="{{ url_for('place_order', food_id=food[0]) }}" method="POST">
+        <h2 class="text-center">Order Details</h2>
+        
+        <div style="background: #222; padding: 20px; border-radius: 8px; margin-bottom: 25px; border-left: 4px solid #c40000;">
+            <h3 style="margin-top: 0;">{{ food[1] }}</h3>
+            <p style="font-size: 1.2rem; color: #c40000; font-weight: bold;">Price: R{{ food[2] }}</p>
+            <p style="color: #aaa;">Stock Available: {{ food[3] }}</p>
+        </div>
+        
+        <label for="quantity">Quantity</label>
+        <input type="number" name="quantity" id="quantity" value="1" min="1" max="{{ food[3] }}" required>
+        
+        <p id="total-display" style="font-size: 1.1rem; margin-bottom: 20px;">
+            Total to Pay: <strong style="color: #c40000;">R{{ food[2] }}</strong>
+        </p>
+        
+        <button type="submit">🛒 Confirm Order</button>
+        <a href="{{ url_for('view_menu') }}" class="button button-secondary mt-20" style="display: block;">Cancel</a>
+    </form>
+</main>
+
+
+
+</body>
+</html>

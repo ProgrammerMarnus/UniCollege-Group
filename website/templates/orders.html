@@ -1,25 +1,109 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Orders</title>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Order History</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
 
-<h1>All Orders</h1>
+<header>
 
-<a href="{{ url_for('admin_dashboard') }}">⬅ Back to Admin</a>
+    <h1>Order History</h1>
 
-<hr>
+    <nav>
 
-<ul>
-    {% for order in orders %}
-        <li>
-            🍔 {{ order[1] }} |
-            Qty: {{ order[2] }} |
-            Total: R{{ order[3] }}
-        </li>
-    {% endfor %}
-</ul>
+        <a href="{{ url_for('home') }}">
+            Home
+        </a>
+
+        <a href="{{ url_for('view_menu') }}">
+            Menu
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </nav>
+
+</header>
+
+<main class="container">
+
+    <h2>All Orders</h2>
+
+    <div class="orders-box">
+
+        {% if orders %}
+
+            <table>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Food</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th>Action</th>
+                </tr>
+
+                {% for order in orders %}
+
+               <tr>
+
+    <td>{{ order[0] }}</td>
+
+    <td>{{ order[1] }}</td>
+
+    <td>{{ order[2] }}</td>
+
+    <td>R{{ order[3] }}</td>
+
+    <td>
+
+        {% if session["role"] == "admin" %}
+
+        <a
+            class="delete-btn"
+            href="{{ url_for('delete_order', order_id=order[0]) }}"
+        >
+            Delete
+        </a>
+
+        {% endif %}
+
+    </td>
+
+</tr>
+
+                {% endfor %}
+
+            </table>
+
+            <div class="sales-box">
+
+                <h3>
+                    Total Sales:
+                    R{{ total_sales }}
+                </h3>
+
+            </div>
+
+        {% else %}
+
+            <p>No orders yet.</p>
+
+        {% endif %}
+
+    </div>
+
+</main>
 
 </body>
 </html>
