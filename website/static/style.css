@@ -1,148 +1,231 @@
-/* ===== Base Theme ===== */
-:root {
-    --red: #e10600;
-    --dark: #111111;
-    --white: #ffffff;
-    --gray: #f4f4f4;
-}
-
-/* Reset */
-* {
+/* =========================
+   GLOBAL
+========================= */
+body {
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
-}
-
-/* Body */
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: var(--gray);
-    color: var(--dark);
+    font-family: Arial, sans-serif;
+    background: #1a1a1a;
+    color: #f1f1f1;
     line-height: 1.6;
 }
 
-/* ===== Header ===== */
+/* =========================
+   HEADER
+========================= */
 header {
-    background: var(--dark);
-    color: var(--white);
-    padding: 20px;
+    background: #2b2b2b;
+    padding: 25px;
     text-align: center;
-    border-bottom: 4px solid var(--red);
+    border-bottom: 4px solid #c40000;
 }
 
-/* ===== Headings ===== */
-h1, h2, h3 {
-    color: var(--dark);
-    margin-bottom: 10px;
+header h1 {
+    margin: 0;
+    color: #f5f5f5;
+    font-size: 34px;
 }
 
-/* ===== Links ===== */
-a {
-    color: var(--red);
+/* =========================
+   NAVIGATION
+========================= */
+nav {
+    margin-top: 18px;
+}
+
+nav a {
+    display: inline-block;
     text-decoration: none;
+    color: #f5f5f5;
+    background: #c40000;
+    padding: 12px 18px;
+    margin: 5px;
+    border-radius: 8px;
     font-weight: bold;
+    transition: 0.3s;
 }
 
-a:hover {
-    text-decoration: underline;
+/* HOVER */
+nav a:hover,
+nav a:focus {
+    background: #ff1a1a;
+    transform: translateY(-2px);
 }
 
-a:focus {
-    outline: 3px solid var(--red);
-    outline-offset: 2px;
-}
-
-/* ===== Containers ===== */
+/* =========================
+   MAIN CONTAINER
+========================= */
 .container {
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 20px;
-    background: var(--white);
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    width: 85%;
+    max-width: 1100px;
+    margin: 30px auto;
+    background: #262626;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
 }
 
-/* ===== Buttons ===== */
-button {
-    background: var(--red);
-    color: var(--white);
-    border: none;
-    padding: 10px 16px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 16px;
+/* =========================
+   HEADINGS
+========================= */
+h1,
+h2,
+h3 {
+    color: #ffffff;
 }
 
-button:hover {
-    background: #b80000;
-}
-
-button:focus {
-    outline: 3px solid var(--dark);
-    outline-offset: 2px;
-}
-
-/* ===== Inputs ===== */
-input {
-    width: 100%;
-    padding: 10px;
-    margin: 8px 0;
-    border: 2px solid #ccc;
-    border-radius: 6px;
-}
-
-input:focus {
-    border-color: var(--red);
-    outline: none;
-}
-
-/* ===== Lists (menus) ===== */
+/* =========================
+   LISTS
+========================= */
 ul {
     list-style: none;
+    padding: 0;
 }
 
 li {
-    padding: 10px;
-    margin: 5px 0;
-    background: var(--white);
-    border-left: 5px solid var(--red);
-}
-
-/* ===== Login / Forms ===== */
-form {
-    max-width: 400px;
-    margin: 0 auto;
-    background: var(--white);
-    padding: 20px;
+    background: #333333;
+    margin: 12px 0;
+    padding: 18px;
     border-radius: 10px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    border-left: 5px solid #c40000;
+    transition: 0.3s;
 }
 
-/* ===== Accessibility helper ===== */
-:focus-visible {
-    outline: 3px solid var(--red);
-    outline-offset: 2px;
+li:hover {
+    background: #3d3d3d;
 }
 
-/* Center form nicely */
+/* =========================
+   LINKS
+========================= */
+a {
+    color: #ffffff;
+}
+
+/* =========================
+   BUTTON LINKS
+========================= */
+li a,
+.button {
+    display: inline-block;
+    text-decoration: none;
+    padding: 9px 14px;
+    border-radius: 6px;
+    font-weight: bold;
+    margin-left: 8px;
+    transition: 0.3s;
+}
+
+/* ADD */
+a[href*="add"] {
+    background: #009933;
+}
+
+/* EDIT */
+a[href*="edit"] {
+    background: #666666;
+}
+
+/* DELETE */
+a[href*="delete"] {
+    background: #c40000;
+}
+
+/* LOGOUT */
+a[href*="logout"] {
+    background: #444444;
+}
+
+/* HOVERS */
+a[href*="add"]:hover,
+a[href*="edit"]:hover,
+a[href*="delete"]:hover,
+a[href*="logout"]:hover {
+    opacity: 0.9;
+    transform: scale(1.03);
+}
+
+/* =========================
+   FORMS
+========================= */
 form {
     max-width: 400px;
     margin: auto;
-    padding: 20px;
+    background: #303030;
+    padding: 25px;
+    border-radius: 12px;
 }
 
-/* Better spacing */
 label {
     display: block;
-    margin-top: 10px;
-    margin-bottom: 5px;
+    margin-bottom: 6px;
     font-weight: bold;
 }
 
-/* Make login feel like a card */
-.container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 70vh;
+/* INPUTS */
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #666666;
+    border-radius: 6px;
+    background: #f2f2f2;
+    color: #111111;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+/* INPUT FOCUS */
+input:focus {
+    outline: 2px solid #ff1a1a;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+button {
+    width: 100%;
+    padding: 12px;
+    background: #c40000;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover,
+button:focus {
+    background: #ff1a1a;
+}
+
+/* =========================
+   HR
+========================= */
+hr {
+    border: none;
+    border-top: 1px solid #555555;
+    margin: 25px 0;
+}
+
+/* =========================
+   MOBILE
+========================= */
+@media (max-width: 768px) {
+
+    .container {
+        width: 95%;
+        padding: 20px;
+    }
+
+    nav a {
+        display: block;
+        margin: 10px auto;
+    }
+
+    form {
+        width: 90%;
+    }
 }
